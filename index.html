@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vani — Campaigns Built & Delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #B01020;
+    --red-dark: #8A0B18;
+    --red-light: #CC1428;
+    --white: #FAFAF8;
+    --off: #F2EDE8;
+    --dark: #1A0A0C;
+    --muted: #6B4A4E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--red);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(176,16,32,0.1);
+    transition: padding 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { font-style: italic; font-weight: 700; }
+  nav ul {
+    list-style: none;
+    display: flex; gap: 36px;
+  }
+  nav ul a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; color: var(--white) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: var(--red);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-lines {
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.88;
+    letter-spacing: -3px;
+    animation: fadeUp 0.9s ease 0.35s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 700;
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.7em;
+    letter-spacing: 0;
+  }
+  .hero-sub {
+    margin-top: 40px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+  .hero-tagline {
+    font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+    color: rgba(255,255,255,0.75);
+    max-width: 480px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 48px;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: fadeUp 1s ease 1s both;
+  }
+  .scroll-hint span {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollDown 1.8s ease-in-out infinite;
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .about-label {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .about-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--red);
+  }
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 32px;
+  }
+  .about-heading em {
+    font-style: italic; color: var(--red);
+  }
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .about-body p + p { margin-top: 20px; }
+  .about-right {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .skill-pill {
+    background: var(--off);
+    border-left: 3px solid var(--red);
+    padding: 20px 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .skill-pill:hover {
+    transform: translateX(6px);
+    box-shadow: -4px 0 0 var(--red);
+  }
+  .skill-pill h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .skill-pill p {
+    font-size: 0.82rem; color: var(--muted); font-weight: 300;
+  }
+
+  /* BRANDS */
+  #brands {
+    background: var(--dark);
+    padding: 80px 48px;
+    overflow: hidden;
+  }
+  .brands-label {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 40px; text-align: center;
+  }
+  .brands-track-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+  .brands-track-wrapper::before,
+  .brands-track-wrapper::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px;
+    z-index: 2;
+  }
+  .brands-track-wrapper::before { left: 0; background: linear-gradient(to right, var(--dark), transparent); }
+  .brands-track-wrapper::after { right: 0; background: linear-gradient(to left, var(--dark), transparent); }
+  .brands-track {
+    display: flex; gap: 60px; align-items: center;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+  .brand-logo-item {
+    display: flex; align-items: center; justify-content: center;
+    height: 52px;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+    opacity: 0.35;
+    transition: opacity 0.3s, filter 0.3s;
+  }
+  .brand-logo-item:hover {
+    opacity: 0.9;
+    filter: brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(310deg);
+  }
+  .brand-logo-item img {
+    height: 44px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-logo-fallback {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: white;
+    white-space: nowrap;
+    display: none;
+  }
+  .brand-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%; background: var(--red);
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  /* PROJECT IMAGES */
+  .project-imgs {
+    display: flex; gap: 8px;
+    margin-bottom: 28px;
+    border-radius: 2px;
+    overflow: hidden;
+    height: 200px;
+  }
+  .project-imgs img {
+    flex: 1;
+    object-fit: cover;
+    width: 0;
+    min-width: 0;
+    display: block;
+    filter: saturate(0.85);
+    transition: flex 0.4s ease, filter 0.3s;
+  }
+  .project-imgs img:hover {
+    flex: 2.5;
+    filter: saturate(1.1);
+  }
+  .project-imgs.single img { flex: 1; }
+  .project-card.featured .project-imgs {
+    height: 220px;
+  }
+
+  /* PROJECTS */
+  #projects {
+    padding: 120px 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 72px;
+  }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--red);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+  .section-title em { font-style: italic; color: var(--red); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .project-card {
+    position: relative;
+    background: var(--off);
+    padding: 52px 48px;
+    overflow: hidden;
+    transition: background 0.3s ease;
+    cursor: default;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--red);
+    transform: translateY(101%);
+    transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 0;
+  }
+  .project-card:hover::before { transform: translateY(0); }
+  .project-card:hover .project-num,
+  .project-card:hover .project-title,
+  .project-card:hover .project-brand,
+  .project-card:hover .project-desc,
+  .project-card:hover .project-metric-num,
+  .project-card:hover .project-metric-label { color: var(--white); }
+  .project-card > * { position: relative; z-index: 1; }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    background: var(--red);
+  }
+  .project-card.featured::before { background: var(--dark); }
+  .project-card.featured .project-num,
+  .project-card.featured .project-title,
+  .project-card.featured .project-brand,
+  .project-card.featured .project-desc,
+  .project-card.featured .project-metric-num,
+  .project-card.featured .project-metric-label { color: var(--white); }
+  .project-card.featured:hover .project-num,
+  .project-card.featured:hover .project-title,
+  .project-card.featured:hover .project-brand,
+  .project-card.featured:hover .project-desc,
+  .project-card.featured:hover .project-metric-num,
+  .project-card.featured:hover .project-metric-label { color: var(--white); }
+  .project-card.featured .featured-badge {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .project-card.featured .featured-badge::before {
+    content: '★'; color: rgba(255,255,255,0.7);
+  }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--red); margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .project-brand {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .project-desc {
+    font-size: 0.95rem; line-height: 1.7;
+    color: var(--muted); font-weight: 300;
+    margin-bottom: 36px;
+    transition: color 0.3s;
+  }
+  .project-metrics {
+    display: flex; gap: 36px;
+  }
+  .project-metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--dark); line-height: 1;
+    transition: color 0.3s;
+  }
+  .project-metric-label {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+    transition: color 0.3s;
+  }
+  .project-card.featured .project-num { color: rgba(255,255,255,0.5); }
+  .project-card.featured .project-metric-num { font-size: 2.6rem; }
+  .featured-visual {
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--dark);
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: 'LET\'S WORK';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 18vw, 18rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .contact-label {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .contact-label::before, .contact-label::after {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--red);
+  }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -3px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .contact-title em {
+    font-style: italic; font-family: 'Dancing Script', cursive;
+    font-size: 0.8em; color: var(--red-light);
+  }
+  .contact-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.45);
+    margin-bottom: 64px; font-weight: 300;
+    position: relative;
+  }
+  .contact-links {
+    display: flex; flex-direction: column; gap: 20px;
+    align-items: center;
+    position: relative;
+  }
+  .contact-link {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .contact-link:hover { color: var(--red-light); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover .contact-link-icon {
+    border-color: var(--red);
+    background: var(--red);
+  }
+
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-size: 0.78rem; color: rgba(255,255,255,0.25);
+  }
+  footer a {
+    font-size: 0.78rem; color: var(--red); text-decoration: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    #hero { padding: 0 24px 64px; }
+    .hero-stats { display: none; }
+    #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    #brands { padding: 60px 24px; }
+    #projects { padding: 80px 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+    .featured-visual { display: none; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    #contact { padding: 80px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<nav>
+  <div class="nav-logo">Po<em>R</em>tfolio <span style="color:var(--muted);font-size:0.9rem;font-weight:300;">by vani</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Work</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <svg class="hero-bg-lines" viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <g stroke="rgba(255,255,255,0.07)" stroke-width="0.8" fill="none">
+      <path d="M700,0 Q400,200 600,400 Q800,600 500,800"/>
+      <path d="M700,0 Q350,250 550,450 Q750,650 450,800"/>
+      <path d="M700,0 Q300,300 500,500 Q700,700 400,800"/>
+      <path d="M700,0 Q250,350 450,550 Q650,750 350,800"/>
+      <path d="M700,0 Q200,400 400,600 Q600,800 300,800"/>
+      <path d="M700,50 Q450,250 650,450 Q850,650 550,800"/>
+      <path d="M650,0 Q380,220 580,420 Q780,620 480,800"/>
+      <path d="M600,0 Q330,270 530,470 Q730,670 430,800"/>
+    </g>
+  </svg>
+
+  <p class="hero-eyebrow">Campaigns — Built & Delivered</p>
+  <h1 class="hero-title">
+    Vani<br>
+    <em>makes brands</em><br>
+    matter.
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-tagline">Working at the intersection of brands, creators, and youth culture — turning ideas into campaigns people don't just see, they participate in.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10M+</div>
+        <div class="stat-label">Reach</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Creators</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Colleges</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="about-label">Who I Am</p>
+    <h2 class="about-heading">Strategy meets<br><em>execution.</em></h2>
+    <div class="about-body">
+      <p>I work at the intersection of brands, creators, and youth culture — building campaigns that people don't just see, they participate in.</p>
+      <p>With experience across gaming, F&B, and lifestyle, I specialize in turning ideas into structured, high-impact executions by combining offline activations with digital amplification.</p>
+      <p>Always exploring what makes people care and how brands can show up in ways that feel real, relevant, and impactful.</p>
+    </div>
+  </div>
+  <div class="about-right reveal" style="transition-delay: 0.15s;">
+    <div class="skill-pill">
+      <h4>Multi-Brand Campaigns</h4>
+      <p>End-to-end delivery across industries — gaming, F&B, lifestyle</p>
+    </div>
+    <div class="skill-pill">
+      <h4>Brand Solutions & Partnerships</h4>
+      <p>Building meaningful brand–creator–audience connections</p>
+    </div>
+    <div class="skill-pill">
+      <h4>Creators Strategy</h4>
+      <p>500+ creator network — from nano to micro, with intent</p>
+    </div>
+    <div class="skill-pill">
+      <h4>Client & Stakeholder Alignment</h4>
+      <p>Collaborating across teams, brands, and communities</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <p class="brands-label">Brands I've worked with</p>
+  <div class="brands-track-wrapper">
+    <div class="brands-track" id="brandsTrack">
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/playstation.com" alt="PlayStation" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">PlayStation</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/zomato.com" alt="Zomato" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">District by Zomato</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/oliopizza.in" alt="Olio Pizza" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Olio Pizza</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/bombayshavingcompany.com" alt="Bombay Shaving Company" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Bombay Shaving Co.</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/superyou.in" alt="SuperYou" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">SuperYou</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/pepmo.in" alt="Pepmo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Pepmo</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/wildbeancafe.com" alt="Wildbean Cafe" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Wildbean Cafe</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><span class="brand-logo-fallback" style="display:block;font-size:1.4rem;font-weight:900;letter-spacing:0.05em;">PHAT</span></div>
+      <span class="brand-dot"></span>
+      <!-- duplicate for seamless loop -->
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/playstation.com" alt="PlayStation" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">PlayStation</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/zomato.com" alt="Zomato" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">District by Zomato</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/oliopizza.in" alt="Olio Pizza" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Olio Pizza</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/bombayshavingcompany.com" alt="Bombay Shaving Company" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Bombay Shaving Co.</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/superyou.in" alt="SuperYou" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">SuperYou</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/pepmo.in" alt="Pepmo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Pepmo</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><img src="https://logo.clearbit.com/wildbeancafe.com" alt="Wildbean Cafe" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-logo-fallback">Wildbean Cafe</span></div>
+      <span class="brand-dot"></span>
+      <div class="brand-logo-item"><span class="brand-logo-fallback" style="display:block;font-size:1.4rem;font-weight:900;letter-spacing:0.05em;">PHAT</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Campaigns I<br><em>built & delivered.</em></h2>
+    </div>
+  </div>
+  <div class="projects-grid">
+
+    <!-- Featured: PlayStation -->
+    <div class="project-card featured reveal">
+      <div>
+        <p class="featured-badge">Signature Campaign</p>
+        <p class="project-num">01 — PlayStation</p>
+        <h3 class="project-title">PlayMax Campus League</h3>
+        <p class="project-brand">Sony PlayStation · Pan-India Esports IP</p>
+        <p class="project-desc">Managed end-to-end delivery of a 90-day pan-India collegiate esports campaign across 40 colleges in 6 cities, culminating in a flagship showcase at Comic Con Bengaluru. Validated Sony PlayStation's campus strategy in India.</p>
+        <div class="project-metrics">
+          <div>
+            <div class="project-metric-num">40K+</div>
+            <div class="project-metric-label">Registrations</div>
+          </div>
+          <div>
+            <div class="project-metric-num">2M+</div>
+            <div class="project-metric-label">Instagram Views</div>
+          </div>
+          <div>
+            <div class="project-metric-num">40</div>
+            <div class="project-metric-label">Colleges · 6 Cities</div>
+          </div>
+        </div>
+      </div>
+      <div class="featured-visual" style="flex-direction:column;gap:8px;display:flex;">
+        <div class="project-imgs" style="height:260px;border-radius:4px;overflow:hidden;display:flex;gap:6px;margin-bottom:0;">
+          <img src="images/ps1.png" alt="PlayStation Campaign 1">
+          <img src="images/ps2.png" alt="PlayStation Campaign 2">
+          <img src="images/ps3.png" alt="PlayStation Campaign 3">
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Rolling Loud -->
+    <div class="project-card reveal" style="transition-delay:0.1s;">
+      <div class="project-imgs">
+        <img src="images/rl1.png" alt="Rolling Loud India 1">
+        <img src="images/rl2.png" alt="Rolling Loud India 2">
+      </div>
+      <p class="project-num">02 — District by Zomato</p>
+      <h3 class="project-title">Rolling Loud India</h3>
+      <p class="project-brand">District by Zomato · Music Festival</p>
+      <p class="project-desc">Multi-city youth engagement across Delhi, Mumbai, Pune, and Bangalore through integrated digital (Instagram, WhatsApp) and on-ground campus promotions. Orchestrated pre-promotional campus activations including rap cyphers conducted in Mumbai.</p>
+      <div class="project-metrics">
+        <div>
+          <div class="project-metric-num">4</div>
+          <div class="project-metric-label">Cities</div>
+        </div>
+        <div>
+          <div class="project-metric-num">World's Largest</div>
+          <div class="project-metric-label">Hip Hop Festival</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: Olio Pizza -->
+    <div class="project-card reveal" style="transition-delay:0.2s;">
+      <div class="project-imgs">
+        <img src="images/olio1.png" alt="Olio Pizza Campaign 1">
+        <img src="images/olio2.png" alt="Olio Pizza Campaign 2">
+      </div>
+      <p class="project-num">03 — Olio Pizza</p>
+      <h3 class="project-title">Multi-City Campus Campaign</h3>
+      <p class="project-brand">Olio Pizza · F&B Brand Launch</p>
+      <p class="project-desc">Managed simultaneous campus activations across 10 colleges in 3 cities. Brought structure to execution by aligning timelines, teams, and deliverables while proactively mitigating operational risks at scale.</p>
+      <div class="project-metrics">
+        <div>
+          <div class="project-metric-num">20K+</div>
+          <div class="project-metric-label">Students Reached</div>
+        </div>
+        <div>
+          <div class="project-metric-num">10</div>
+          <div class="project-metric-label">Colleges · 3 Cities</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: SuperYou -->
+    <div class="project-card reveal" style="transition-delay:0.1s;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+      <div>
+        <div class="project-imgs" style="height:220px;">
+          <img src="images/sy1.png" alt="SuperYou Campaign 1">
+          <img src="images/sy2.png" alt="SuperYou Campaign 2">
+          <img src="images/sy3.png" alt="SuperYou Campaign 3">
+        </div>
+      </div>
+      <div>
+        <p class="project-num">04 — SuperYou</p>
+        <h3 class="project-title">QR-Enabled Campus Sampling</h3>
+        <p class="project-brand">SuperYou · VIT Pune · First Campaign</p>
+        <p class="project-desc">Led a QR-enabled campus sampling campaign designed to bridge on-ground engagement with digital interaction. Leveraged QR-based touchpoints to drive real-time participation and provided actionable engagement insights for future campus marketing.</p>
+        <div class="project-metrics">
+          <div>
+            <div class="project-metric-num">5K+</div>
+            <div class="project-metric-label">Students Reached</div>
+          </div>
+          <div>
+            <div class="project-metric-num">1K+</div>
+            <div class="project-metric-label">Product Samples</div>
+          </div>
+          <div>
+            <div class="project-metric-num">100K+</div>
+            <div class="project-metric-label">Digital Impressions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="contact-label">Get In Touch</p>
+  <h2 class="contact-title">
+    Got an idea?<br>
+    <em>Let's work.</em>
+  </h2>
+  <p class="contact-sub">Got a brand, a brief, or just a spark of an idea — let's make it something people care about.</p>
+  <div class="contact-links">
+    <a href="mailto:vani.brands@gmail.com" class="contact-link">
+      <span class="contact-link-icon">✉</span>
+      vani.brands@gmail.com
+    </a>
+    <a href="tel:+919736316071" class="contact-link">
+      <span class="contact-link-icon">☎</span>
+      +91 97363 16071
+    </a>
+    <a href="https://instagram.com/everydayvani" target="_blank" class="contact-link">
+      <span class="contact-link-icon">↗</span>
+      @everydayvani
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Vani · Campaigns Built & Delivered</p>
+  <a href="#hero">Back to top ↑</a>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animTrail() {
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.left = tx + 'px';
+    trail.style.top = ty + 'px';
+    requestAnimationFrame(animTrail);
+  }
+  animTrail();
+
+  // Hover enlarge cursor
+  document.querySelectorAll('a, button, .project-card, .skill-pill').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      trail.style.width = '56px';
+      trail.style.height = '56px';
+      trail.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      trail.style.width = '36px';
+      trail.style.height = '36px';
+      trail.style.opacity = '0.5';
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.padding = '12px 48px';
+    } else {
+      nav.style.padding = '20px 48px';
+    }
+  });
+</script>
+</body>
+</html>
